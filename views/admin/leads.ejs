@@ -1,0 +1,35 @@
+<%- include('partials/head', { title: 'Enquiries / Leads', active: 'leads' }) %>
+
+<div class="panel">
+  <div class="panel-head"><h2>All Enquiries (<%= leads.length %>)</h2></div>
+  <% if (leads.length) { %>
+  <div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>#</th><th>Name</th><th>Phone</th><th>Service</th><th>Message</th><th>Received</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+      <% leads.forEach(function(l) { %>
+      <tr>
+        <td><%= l.id %></td>
+        <td><strong><%= l.name %></strong><% if (l.email) { %><br><small><%= l.email %></small><% } %></td>
+        <td><a href="tel:<%= l.phone %>"><%= l.phone %></a></td>
+        <td><%= l.service || '—' %></td>
+        <td class="msg-cell"><%= l.message || '—' %></td>
+        <td><%= l.created_at %></td>
+        <td><span class="badge badge-<%= l.status %>"><%= l.status %></span></td>
+        <td class="actions">
+          <a class="btn-mini btn-wa" target="_blank" rel="noopener" href="<%= whatsappLink(settings.whatsapp_number || settings.phone, 'Hello ' + l.name + ', this is Gupta Ji Painting and Polish regarding your enquiry' + (l.service ? ' for ' + l.service : '') + '.') %>">WhatsApp</a>
+          <form action="/admin/leads/<%= l.id %>/status" method="post">
+            <select name="status" onchange="this.form.submit()">
+              <% ['new','contacted','closed'].forEach(function(st) { %><option <%= l.status === st ? 'selected' : '' %>><%= st %></option><% }); %>
+            </select>
+          </form>
+          <form action="/admin/leads/<%= l.id %>/delete" method="post" data-confirm="Delete this enquiry?"><button class="btn-mini btn-danger" type="submit">Delete</button></form>
+        </td>
+      </tr>
+      <% }); %>
+    </tbody>
+  </table>
+  </div>
+  <% } else { %><p class="empty">No enquiries yet. They will appear here as soon as visitors submit the quote form.</p><% } %>
+</div>
+<%- include('partials/foot') %>

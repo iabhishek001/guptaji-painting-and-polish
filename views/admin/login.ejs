@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | Gupta Ji Painting and Polish</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="login-body">
+  <div class="login-card">
+    <div class="login-brand"><span class="side-mark">GJ</span><div><strong>Gupta Ji</strong><small>Painting &amp; Polish</small></div></div>
+    <h1>Admin Login</h1>
+    <p>Manage enquiries, projects, reviews and website content.</p>
+    <% if (error) { %><div class="alert alert-error"><%= error %></div><% } %>
+    <form action="/admin/login" method="post">
+      <label>Email<input type="email" name="email" required autocomplete="username" placeholder="admin@guptaji.in"></label>
+      <label>Password<input type="password" name="password" required autocomplete="current-password" placeholder="••••••••"></label>
+      <button class="btn-admin" type="submit">Sign In</button>
+    </form>
+    <a class="login-back" href="/">← Back to website</a>
+  </div>
+</body>
+</html>

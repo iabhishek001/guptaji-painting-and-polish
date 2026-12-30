@@ -1,0 +1,39 @@
+<%- include('partials/head', { title: 'Dashboard', active: 'dashboard' }) %>
+
+<div class="stat-grid">
+  <div class="stat"><span>New Enquiries</span><strong><%= stats.newEnquiries %></strong><small><%= stats.enquiries %> total</small></div>
+  <div class="stat"><span>Pending Site Visits</span><strong><%= stats.pendingBookings %></strong><small><%= stats.bookings %> total</small></div>
+  <div class="stat"><span>Pending Reviews</span><strong><%= stats.pendingReviews %></strong><small><%= stats.approvedReviews %> published</small></div>
+  <div class="stat"><span>Live Content</span><strong><%= stats.services + stats.projects %></strong><small><%= stats.services %> services · <%= stats.projects %> projects</small></div>
+</div>
+
+<div class="dash-cols">
+  <div class="panel">
+    <div class="panel-head"><h2>Recent Enquiries</h2><a href="/admin/leads">View all →</a></div>
+    <% if (recentEnquiries.length) { %>
+    <table class="table">
+      <thead><tr><th>Name</th><th>Phone</th><th>Service</th><th>Status</th></tr></thead>
+      <tbody>
+        <% recentEnquiries.forEach(function(l) { %>
+        <tr><td><strong><%= l.name %></strong></td><td><%= l.phone %></td><td><%= l.service || '—' %></td><td><span class="badge badge-<%= l.status %>"><%= l.status %></span></td></tr>
+        <% }); %>
+      </tbody>
+    </table>
+    <% } else { %><p class="empty">No enquiries yet.</p><% } %>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h2>Recent Site Visits</h2><a href="/admin/bookings">View all →</a></div>
+    <% if (recentBookings.length) { %>
+    <table class="table">
+      <thead><tr><th>Name</th><th>Date</th><th>Service</th><th>Status</th></tr></thead>
+      <tbody>
+        <% recentBookings.forEach(function(b) { %>
+        <tr><td><strong><%= b.name %></strong></td><td><%= b.preferred_date %></td><td><%= b.service || '—' %></td><td><span class="badge badge-<%= b.status %>"><%= b.status %></span></td></tr>
+        <% }); %>
+      </tbody>
+    </table>
+    <% } else { %><p class="empty">No bookings yet.</p><% } %>
+  </div>
+</div>
+
+<%- include('partials/foot') %>

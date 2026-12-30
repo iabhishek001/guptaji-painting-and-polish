@@ -1,0 +1,36 @@
+<%- include('partials/head', { title: 'Site Visits / Bookings', active: 'bookings' }) %>
+
+<div class="panel">
+  <div class="panel-head"><h2>Site Visit Bookings (<%= bookings.length %>)</h2></div>
+  <% if (bookings.length) { %>
+  <div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>#</th><th>Name</th><th>Phone</th><th>Service</th><th>Date &amp; Time</th><th>Site Address</th><th>Notes</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+      <% bookings.forEach(function(b) { %>
+      <tr>
+        <td><%= b.id %></td>
+        <td><strong><%= b.name %></strong></td>
+        <td><a href="tel:<%= b.phone %>"><%= b.phone %></a></td>
+        <td><%= b.service || '—' %></td>
+        <td><strong><%= b.preferred_date %></strong><br><small><%= b.preferred_time || 'Any time' %></small></td>
+        <td><%= b.address || '—' %></td>
+        <td class="msg-cell"><%= b.notes || '—' %></td>
+        <td><span class="badge badge-<%= b.status %>"><%= b.status %></span></td>
+        <td class="actions">
+          <a class="btn-mini btn-wa" target="_blank" rel="noopener" href="<%= whatsappLink(settings.whatsapp_number || settings.phone, 'Hello ' + b.name + ', confirming your site visit on ' + b.preferred_date + (b.preferred_time ? ' at ' + b.preferred_time : '') + ' for ' + (b.service || 'painting / polishing') + '.') %>">WhatsApp</a>
+          <form action="/admin/bookings/<%= b.id %>/status" method="post">
+            <select name="status" onchange="this.form.submit()">
+              <% ['pending','confirmed','completed','cancelled'].forEach(function(st) { %><option <%= b.status === st ? 'selected' : '' %>><%= st %></option><% }); %>
+            </select>
+          </form>
+          <form action="/admin/bookings/<%= b.id %>/delete" method="post" data-confirm="Delete this booking?"><button class="btn-mini btn-danger" type="submit">Delete</button></form>
+        </td>
+      </tr>
+      <% }); %>
+    </tbody>
+  </table>
+  </div>
+  <% } else { %><p class="empty">No site visit bookings yet.</p><% } %>
+</div>
+<%- include('partials/foot') %>

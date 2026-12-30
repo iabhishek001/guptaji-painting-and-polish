@@ -1,0 +1,56 @@
+<%- include('partials/head', { title: 'Projects & Gallery', active: 'projects' }) %>
+
+<div class="panel">
+  <div class="panel-head"><h2>Add Project / Photo</h2><span class="hint">JPG, PNG, WebP, GIF · max 5 MB</span></div>
+  <form class="admin-form" action="/admin/projects" method="post" enctype="multipart/form-data">
+    <div class="form-row">
+      <label>Title *<input name="title" required maxlength="150" placeholder="e.g. PU Polish – Dining Table"></label>
+      <label>Hindi Title<input name="title_hi" maxlength="150"></label>
+    </div>
+    <div class="form-row">
+      <label>Category<input name="category" maxlength="100" placeholder="e.g. Wood Polish"></label>
+      <label>Hindi Category<input name="category_hi" maxlength="100"></label>
+    </div>
+    <div class="form-row">
+      <label>Photo<input type="file" name="image" accept="image/*"></label>
+      <label>Description<input name="description" maxlength="1000" placeholder="Optional details shown to admin"></label>
+    </div>
+    <div class="form-row form-row-4">
+      <label>Sort Order<input name="sort_order" type="number" value="0"></label>
+      <label class="check-label"><input type="checkbox" name="active" checked> Visible on website</label>
+    </div>
+    <button class="btn-admin" type="submit">Add Project</button>
+  </form>
+</div>
+
+<div class="panel">
+  <div class="panel-head"><h2>Existing Projects (<%= projects.length %>)</h2></div>
+  <% projects.forEach(function(p) { %>
+  <div class="edit-card">
+    <div class="edit-head">
+      <strong>#<%= p.id %> · <%= p.title %></strong>
+      <form action="/admin/projects/<%= p.id %>/delete" method="post" data-confirm="Delete '<%= p.title %>' and its photo?">
+        <button class="btn-mini btn-danger" type="submit">Delete</button>
+      </form>
+    </div>
+    <form class="admin-form" action="/admin/projects/<%= p.id %>/update" method="post" enctype="multipart/form-data">
+      <div class="project-edit-grid">
+        <div class="project-thumb">
+          <% if (p.image) { %><img src="/uploads/<%= p.image %>" alt="<%= p.title %>"><% } else { %><span>No photo (colour swatch shown)</span><% } %>
+        </div>
+        <div class="form-row">
+          <label>Title<input name="title" value="<%= p.title %>" required></label>
+          <label>Hindi Title<input name="title_hi" value="<%= p.title_hi %>"></label>
+          <label>Category<input name="category" value="<%= p.category %>"></label>
+          <label>Hindi Category<input name="category_hi" value="<%= p.category_hi %>"></label>
+          <label>Replace Photo<input type="file" name="image" accept="image/*"></label>
+          <label>Sort Order<input name="sort_order" type="number" value="<%= p.sort_order %>"></label>
+        </div>
+      </div>
+      <label class="check-label"><input type="checkbox" name="active" <%= p.active ? 'checked' : '' %>> Visible on website</label>
+      <button class="btn-mini btn-save" type="submit">Save Changes</button>
+    </form>
+  </div>
+  <% }); %>
+</div>
+<%- include('partials/foot') %>

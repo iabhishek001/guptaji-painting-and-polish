@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: guptaji-painting-and-polish
+    runtime: node
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: WHATSAPP_NUMBER
+        value: "917999615694"
+      - key: DB_PATH
+        value: /data/app.db
+      - key: UPLOAD_DIR
+        value: /data/uploads
+    disk:
+      name: guptaji-data
+      mountPath: /data
+      sizeGB: 1

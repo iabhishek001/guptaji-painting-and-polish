@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | Gupta Ji Admin</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<div class="admin-shell">
+  <aside class="sidebar">
+    <div class="side-brand"><span class="side-mark">GJ</span><div><strong>Gupta Ji</strong><small>Admin Panel</small></div></div>
+    <nav class="side-nav">
+      <a href="/admin" class="<%= active === 'dashboard' ? 'on' : '' %>">▦ Dashboard</a>
+      <a href="/admin/leads" class="<%= active === 'leads' ? 'on' : '' %>">✉ Enquiries <span class="pill" id="pill-leads"></span></a>
+      <a href="/admin/bookings" class="<%= active === 'bookings' ? 'on' : '' %>">📅 Site Visits <span class="pill" id="pill-bookings"></span></a>
+      <a href="/admin/services" class="<%= active === 'services' ? 'on' : '' %>">🖌 Services</a>
+      <a href="/admin/projects" class="<%= active === 'projects' ? 'on' : '' %>">🖼 Projects</a>
+      <a href="/admin/reviews" class="<%= active === 'reviews' ? 'on' : '' %>">★ Reviews <span class="pill" id="pill-reviews"></span></a>
+      <a href="/admin/settings" class="<%= active === 'settings' ? 'on' : '' %>">⚙ Content &amp; Settings</a>
+    </nav>
+    <div class="side-foot">
+      <a href="/" target="_blank" rel="noopener">↗ View Website</a>
+      <a href="/admin/backup">⬇ Download DB Backup</a>
+      <form action="/admin/logout" method="post"><button type="submit">⎋ Logout</button></form>
+    </div>
+  </aside>
+  <div class="admin-main">
+    <header class="admin-top">
+      <span><%= title %></span>
+      <span class="admin-user"><%= admin.email %></span>
+    </header>
+    <div class="admin-body">
+      <% if (admin.must_change_password) { %>
+      <div class="alert alert-warn">⚠ Please change your default admin password in <a href="/admin/settings#password">Content &amp; Settings</a> before going live.</div>
+      <% } %>
+      <% if (flash) { %>
+      <div class="alert alert-<%= flash.type === 'error' ? 'error' : 'success' %>"><%= flash.text %></div>
+      <% } %>

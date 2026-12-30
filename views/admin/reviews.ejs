@@ -1,0 +1,29 @@
+<%- include('partials/head', { title: 'Customer Reviews', active: 'reviews' }) %>
+
+<div class="panel">
+  <div class="panel-head"><h2>Reviews (<%= reviews.length %>)</h2><span class="hint">Only approved reviews are shown on the website.</span></div>
+  <% if (reviews.length) { %>
+  <div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>#</th><th>Name</th><th>Rating</th><th>Review</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+      <% reviews.forEach(function(r) { %>
+      <tr>
+        <td><%= r.id %></td>
+        <td><strong><%= r.name %></strong><% if (r.location) { %><br><small><%= r.location %></small><% } %>><br><small><%= r.created_at %></small></td>
+        <td><%= '★'.repeat(r.rating) %></td>
+        <td class="msg-cell"><%= r.comment %></td>
+        <td><span class="badge badge-<%= r.status %>"><%= r.status %></span></td>
+        <td class="actions">
+          <% if (r.status !== 'approved') { %><form action="/admin/reviews/<%= r.id %>/status" method="post"><input type="hidden" name="status" value="approved"><button class="btn-mini btn-ok" type="submit">Approve</button></form><% } %>
+          <% if (r.status !== 'rejected') { %><form action="/admin/reviews/<%= r.id %>/status" method="post"><input type="hidden" name="status" value="rejected"><button class="btn-mini" type="submit">Reject</button></form><% } %>
+          <form action="/admin/reviews/<%= r.id %>/delete" method="post" data-confirm="Delete this review?"><button class="btn-mini btn-danger" type="submit">Delete</button></form>
+        </td>
+      </tr>
+      <% }); %>
+    </tbody>
+  </table>
+  </div>
+  <% } else { %><p class="empty">No reviews yet. Visitors can submit reviews from the website.</p><% } %>
+</div>
+<%- include('partials/foot') %>

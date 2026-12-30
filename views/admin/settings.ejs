@@ -1,0 +1,41 @@
+<%- include('partials/head', { title: 'Content & Settings', active: 'settings' }) %>
+
+<div class="panel" id="password">
+  <div class="panel-head"><h2>Change Admin Password</h2></div>
+  <form class="admin-form narrow" action="/admin/password" method="post">
+    <label>Current Password<input type="password" name="current_password" required></label>
+    <label>New Password (min 8 characters)<input type="password" name="new_password" minlength="8" required></label>
+    <label>Confirm New Password<input type="password" name="confirm_password" minlength="8" required></label>
+    <button class="btn-admin" type="submit">Update Password</button>
+  </form>
+</div>
+
+<div class="panel">
+  <div class="panel-head"><h2>Website Content</h2><span class="hint">Keys ending in <code>_hi</code> are shown when a visitor switches to Hindi. <code>hero_title</code> and <code>about_title</code> allow &lt;em&gt; tags for accent text.</span></div>
+  <form class="admin-form" action="/admin/settings" method="post">
+    <% settings.forEach(function(item) { %>
+      <label class="setting-row">
+        <span><%= item.key %></span>
+        <% if (item.value.length > 140) { %>
+          <textarea name="<%= item.key %>" rows="3"><%= item.value %></textarea>
+        <% } else { %>
+          <input name="<%= item.key %>" value="<%= item.value %>">
+        <% } %>
+      </label>
+    <% }); %>
+    <button class="btn-admin" type="submit">Save All Changes</button>
+  </form>
+</div>
+
+<div class="panel">
+  <div class="panel-head"><h2>Add Custom Setting</h2></div>
+  <form class="admin-form narrow" action="/admin/settings" method="post">
+    <div class="form-row">
+      <label>Key (lowercase, underscores)<input name="new_key" placeholder="e.g. offer_banner"></label>
+      <label>Value<input name="new_value" placeholder="Text value"></label>
+    </div>
+    <button class="btn-admin" type="submit">Add Setting</button>
+  </form>
+</div>
+
+<%- include('partials/foot') %>

@@ -1,0 +1,56 @@
+<%- include('partials/head', { title: 'Services', active: 'services' }) %>
+
+<div class="panel">
+  <div class="panel-head"><h2>Add New Service</h2></div>
+  <form class="admin-form" action="/admin/services" method="post">
+    <div class="form-row">
+      <label>Title *<input name="title" required maxlength="120"></label>
+      <label>Hindi Title<input name="title_hi" maxlength="120"></label>
+    </div>
+    <div class="form-row">
+      <label>Description *<textarea name="description" rows="2" required></textarea></label>
+      <label>Hindi Description<textarea name="description_hi" rows="2"></textarea></label>
+    </div>
+    <div class="form-row form-row-4">
+      <label>Icon
+        <select name="icon"><% icons.forEach(function(ic) { %><option value="<%= ic %>"><%= ic %></option><% }); %></select>
+      </label>
+      <label>Tags (comma separated)<input name="tags" placeholder="Duco, Melamine, PU Matt"></label>
+      <label>Sort Order<input name="sort_order" type="number" value="0"></label>
+      <label class="check-label"><input type="checkbox" name="active" checked> Visible on website</label>
+    </div>
+    <button class="btn-admin" type="submit">Add Service</button>
+  </form>
+</div>
+
+<div class="panel">
+  <div class="panel-head"><h2>Existing Services (<%= services.length %>)</h2></div>
+  <% services.forEach(function(sv) { %>
+  <div class="edit-card">
+    <div class="edit-head">
+      <strong>#<%= sv.id %> · <%= sv.title %></strong>
+      <form action="/admin/services/<%= sv.id %>/delete" method="post" data-confirm="Delete '<%= sv.title %>'?">
+        <button class="btn-mini btn-danger" type="submit">Delete</button>
+      </form>
+    </div>
+    <form class="admin-form" action="/admin/services/<%= sv.id %>/update" method="post">
+      <div class="form-row">
+        <label>Title<input name="title" value="<%= sv.title %>" required></label>
+        <label>Hindi Title<input name="title_hi" value="<%= sv.title_hi %>"></label>
+      </div>
+      <div class="form-row">
+        <label>Description<textarea name="description" rows="2" required><%= sv.description %></textarea></label>
+        <label>Hindi Description<textarea name="description_hi" rows="2"><%= sv.description_hi %></textarea></label>
+      </div>
+      <div class="form-row form-row-4">
+        <label>Icon<select name="icon"><% icons.forEach(function(ic) { %><option <%= sv.icon === ic ? 'selected' : '' %>><%= ic %></option><% }); %></select></label>
+        <label>Tags<input name="tags" value="<%= sv.tags %>"></label>
+        <label>Sort Order<input name="sort_order" type="number" value="<%= sv.sort_order %>"></label>
+        <label class="check-label"><input type="checkbox" name="active" <%= sv.active ? 'checked' : '' %>> Visible</label>
+      </div>
+      <button class="btn-mini btn-save" type="submit">Save Changes</button>
+    </form>
+  </div>
+  <% }); %>
+</div>
+<%- include('partials/foot') %>
