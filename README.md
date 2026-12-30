@@ -45,7 +45,20 @@ Open `http://localhost:3000` for the website and `http://localhost:3000/admin` f
 You will be prompted to change it in **Admin → Content & Settings → Change Admin Password**.
 Before deploying, set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in your host's environment variables.
 
-## Deploy (domain + hosting)
+## Deploy (auto-deploy from GitHub)
+
+GitHub repo: https://github.com/iabhishek001/guptaji-painting-and-polish
+
+One-click Render Blueprint (creates web service + persistent disk + auto-deploy on every push to `main`):  
+https://render.com/deploy?repo=https://github.com/iabhishek001/guptaji-painting-and-polish
+
+In Render → Environment, set at least `ADMIN_EMAIL` and `ADMIN_PASSWORD`.
+For future pushes from this machine, either update Git Credential Manager or run:
+
+```powershell
+$env:GITHUB_TOKEN = "<fresh PAT with repo scope>"
+node scripts/deploy-github.js
+```
 
 Pick a host with **persistent disk** so SQLite data and uploaded photos survive restarts:
 
